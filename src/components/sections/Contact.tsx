@@ -22,7 +22,7 @@ export function Contact() {
         </section>
         <section className="tile s5 p-8 flex flex-col">
           <p className="label">{copy.formLabel}</p>
-          <form name="contact" method="POST" data-netlify="true" className="mt-4 flex flex-col gap-3">
+          <form name="contact" method="POST" action="/thanks" data-netlify="true" className="mt-4 flex flex-col gap-3">
             <input type="hidden" name="form-name" value="contact" />
             <p hidden><label>Don&apos;t fill this in: <input name="bot-field" /></label></p>
             <label className="text-[13px] font-semibold" htmlFor="c-name">Name</label>

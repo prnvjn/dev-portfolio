@@ -120,7 +120,9 @@ Tiles (surface, dark, lime, violet, orange), pill buttons (lime primary, outline
 - It sits behind the text on the right side of the hero, with a scrim fading it into the tile colour where the text is, so contrast stays at WCAG AA. On desktop the graph drifts gently toward the cursor (mouse only).
 - Mobile and touch devices use fewer nodes (34 instead of 64) and no cursor parallax; on phones the graph sits in the empty bottom-right corner of the hero.
 - `prefers-reduced-motion: reduce` renders one static frame and runs no animation loop. The loop also pauses when the tile is off-screen or the tab is hidden. Device pixel ratio is capped at 2.
-- A second, very faint ink version of the same motif sits in the top-right of the lime "Let's talk" tile. No other animation is used.
+- A second, very faint ink version of the same motif sits in the top-right of the lime "Let's talk" tile.
+- The `/thanks` page (shown after the contact form is sent) plays one celebratory burst, built with the same Three.js dependency and lazy-loaded as its own chunk. The agent-graph motif in lime (#d8f36a) and ink appears briefly, then bursts outward into confetti-like planes and tetrahedra that spin gently, fall under gravity and fade. It lasts about 2.5 s and plays once; the renderer is then disposed. It sits behind the message with a soft scrim in the tile colour, so text contrast stays at WCAG AA.
+- The burst uses fewer pieces on mobile and touch devices (40 instead of 96), caps device pixel ratio at 2, and pauses while the tab is hidden. With `prefers-reduced-motion: reduce` it draws one static mid-burst frame and runs no animation loop. No other animation is used.
 
 ## AI design tooling (optional)
 

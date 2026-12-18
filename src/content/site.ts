@@ -94,6 +94,15 @@ export const site: SiteCopy = {
       { label: "resume.json", href: "/resume.json" },
     ],
   },
+  thanks: {
+    label: "Message sent",
+    title: "Thanks for the message.",
+    body: "I'll reply soon. In the meantime, have a look at some of my work.",
+    home: "Back home",
+    work: "See the work",
+    caseStudyLabel: "Case study",
+    caseStudyCta: "Read",
+  },
   projectPage: {
     back: "← All projects",
     next: "Next:",

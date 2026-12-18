@@ -80,6 +80,13 @@ export const site: SiteCopy = {
     title: "Have a customer problem worth automating?",
     formLabel: "Send a message",
   },
+  footer: {
+    aiPrefix: "For AI agents:",
+    links: [
+      { label: "llms.txt", href: "/llms.txt" },
+      { label: "resume.json", href: "/resume.json" },
+    ],
+  },
   projectPage: {
     back: "← All projects",
     next: "Next:",

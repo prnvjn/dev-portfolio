@@ -6,9 +6,9 @@ export const Header = ({headerData}) => {
   return (
     <header className='fixed bg-slate-50 md:px-10 px-5 py-5 w-screen z-40 shadow-lg '>
     <nav className='flex justify-between items-center relative'>
-      <div className='glitch-wrapper'>
+      <div>
       <HashLink smooth to="/#home">
-        <h1 className='text-3xl glitch after:content-[attr(data-header)] before:content-[attr(data-header)] text-slate-600' data-header={headerData.name}>{headerData.name}</h1>
+        <h1 className='text-3xl text-slate-600' data-header={headerData.name}>{headerData.name}</h1>
       </HashLink>
       </div>
         

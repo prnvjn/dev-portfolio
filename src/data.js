@@ -12,13 +12,11 @@ const data = {
     about: {
 
       heading: "About",
-      subheading: "Gain deeper understanding of my work, capabilities, and current focus within the realm of programming and technology.",
-description:["Allow me to introduce myself— I&apos;m <strong>Pranav Jain </strong>, an ambitious and driven student currently pursuing my Master&apos;s degree in <strong>Information Systems</strong> at the esteemed <strong>University of Texas at Arlington</strong>."," My passion lies in <strong>software engineering</strong>, and I have a particular affinity for building captivating frontend and full-stack applications.  Feel free to <strong>contact</strong> me here "],
+      subheading: "Backend engineer, now building evaluated AI agents.",
+description:["I'm <strong>Pranav Jain</strong>, a backend-focused full-stack engineer and former <strong>Associate Backend Engineer at GitLab</strong> on the Source Code team.","I build LLM-powered features end to end: RAG, structured outputs, multi-agent workflows, and evaluation pipelines that pair automated scoring with human review. I'm looking for <strong>Forward Deployed Engineer</strong> and <strong>AI Engineer</strong> roles in San Francisco, or in Germany, the Netherlands or Luxembourg with visa sponsorship."],
 
 
-skills: [
-    "JavaScript","Python","CSS","HTML5","PHP","TypeScript","SQL","NoSQL","XML","React" , "Tailwind", "Next.JS", "SASS", "Bootstrap", "Git", "Firebase", "Node" , "Express", "Selenium", "MySQL", "Amazon Web Services (AWS)", "JSON", "RESTful API", "MongoDB", "Linux", "Vite"
-  ],
+skills: ["Ruby on Rails","Python","FastAPI","Node.js/Express","REST/GraphQL APIs","Postgres","SQLite","React","TypeScript","Next.js","Tailwind CSS","RAG","LangGraph","Instructor/Pydantic","OpenRouter","Claude API","Ollama","Evals","RSpec","CI/CD","Docker","Kubernetes","AWS","GCP"],
 
     },
   

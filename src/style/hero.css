@@ -1,6 +1,6 @@
 
 .gradient{
-    background: linear-gradient(90deg, #00ffff 0%, #ff00ff 100%);
+    background: #17171a;
 }
 .glitch-wrapper {
 
@@ -11,19 +11,20 @@
    /* background-color: #692dda; */
 }
 
+/* audit fix: glitch effect removed */
 .glitch {
    position: relative;
    font-size: 80px;
    font-weight: 700;
    line-height: 1.2;
    color: #fff;
-   letter-spacing: 5px;
+   letter-spacing: -1px;
    z-index: 1;
 }
 
 .glitch:before,
 .glitch:after {
-   display: block;
+   display: none;
    /* content: attr(data-glitch); */
    position: absolute;
    top: 0;

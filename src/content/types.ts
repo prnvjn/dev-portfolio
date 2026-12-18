@@ -144,6 +144,7 @@ export interface ContactContent {
 
 /** Section labels, headings and other UI copy, so text edits never touch JSX. */
 export interface SiteCopy {
+  social: { title: string; description: string; image: string; imageAlt: string };
   nav: { work: string; experience: string; now: string; writing: string; contact: string; resume: string; menu: string; close: string; skip: string };
   hero: HeroContent;
   focus: FocusContent;

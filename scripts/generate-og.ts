@@ -38,7 +38,7 @@ const logo = readFileSync(join(root, "public/favicon.svg"), "utf8").replace(/ wi
 const host = profile.siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
 // "Forward Deployed & AI Engineer roles" -> "Forward Deployed & AI Engineer"
 const role = site.focus.title.replace(/\s+roles$/i, "");
-const headline = `${site.hero.headlineLead}<span class="accent">${site.hero.headlineAccent}</span>${site.hero.headlineTail.join("")}`;
+const headline = `${site.hero.headlineLead}<span class="accent">${site.hero.headlineAccent}</span>${site.hero.headlineTail.join(" ")}`;
 
 const html = `<!DOCTYPE html>
 <html><head><meta charset="utf-8" />

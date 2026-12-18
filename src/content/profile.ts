@@ -7,6 +7,7 @@ export const profile: Profile = {
   "github": "https://github.com/prnvjn",
   "linkedin": "https://www.linkedin.com/in/prnvjn",
   "instructables": "https://www.instructables.com/member/pranavthegreat/",
+  "x": "https://x.com/prnvjn",
   "resume": "/resume.pdf",
   "siteUrl": "https://pranavdev.netlify.app"
 };

@@ -11,6 +11,7 @@ export function SocialLinks({ dark = false }: SocialLinksProps) {
       <li><a className={cls} href={`mailto:${profile.email}`}>{profile.email}</a></li>
       <li><a className={cls} href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
       <li><a className={cls} href={profile.instructables} target="_blank" rel="noopener noreferrer">Instructables <span aria-hidden="true">↗</span></a></li>
+      <li><a className={cls} href={profile.x} target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a></li>
       <li><a className={cls} href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
     </ul>
   );

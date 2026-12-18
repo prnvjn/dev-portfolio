@@ -11,6 +11,8 @@ export interface Profile {
   github: string;
   linkedin: string;
   instructables: string;
+  /** X (Twitter) profile URL. The @handle is taken from the last path segment. */
+  x: string;
   /** Public path of the resume PDF. Buttons only render when public/resume.pdf exists. */
   resume: string;
   /** Deployed site URL, used for llms.txt and resume.json. */

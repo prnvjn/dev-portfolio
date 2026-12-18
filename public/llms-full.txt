@@ -200,4 +200,5 @@ Earlier projects:
 - Email: prnvjn.dev@gmail.com
 - GitHub: https://github.com/prnvjn
 - LinkedIn: https://www.linkedin.com/in/prnvjn
+- X: https://x.com/prnvjn
 - Website: https://pranavdev.netlify.app/

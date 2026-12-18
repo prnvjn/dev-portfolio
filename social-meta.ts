@@ -12,6 +12,7 @@ export function socialMeta(): Plugin {
     transformIndexHtml(html) {
       const base = profile.siteUrl.replace(/\/$/, "");
       const { title, description, image, imageAlt } = site.social;
+      const xHandle = "@" + profile.x.replace(/\/$/, "").split("/").pop();
       const tags: [attr: "property" | "name", key: string, value: string][] = [
         ["property", "og:type", "website"],
         ["property", "og:url", base + "/"],
@@ -22,6 +23,8 @@ export function socialMeta(): Plugin {
         ["property", "og:image:height", "630"],
         ["property", "og:image:alt", imageAlt],
         ["name", "twitter:card", "summary_large_image"],
+        ["name", "twitter:site", xHandle],
+        ["name", "twitter:creator", xHandle],
         ["name", "twitter:title", title],
         ["name", "twitter:description", description],
         ["name", "twitter:image", base + image],

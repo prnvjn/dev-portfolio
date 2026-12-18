@@ -1,16 +1,17 @@
 import { Link, useParams } from "react-router-dom";
-import { Chips } from "../components/ui";
-import { projects } from "../data";
+import { Chips } from "../components/ui/Chips";
+import { projects, site } from "../content";
 
-export const ProjectPage = () => {
-  const { slug } = useParams();
+export function ProjectPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const copy = site.projectPage;
   const p = projects.find((x) => x.slug === slug);
   if (!p) {
     return (
       <main id="main" className="wrap py-24">
         <div className="tile p-10">
-          <h1 className="h2">Project not found</h1>
-          <Link to="/#work" className="btn btn-dark mt-6">Back to projects</Link>
+          <h1 className="h2">{copy.notFound}</h1>
+          <Link to="/#work" className="btn btn-dark mt-6">{copy.backToProjects}</Link>
         </div>
       </main>
     );
@@ -19,9 +20,9 @@ export const ProjectPage = () => {
   const next = projects[(idx + 1) % projects.length];
   return (
     <main id="main" className="wrap pt-6 pb-6">
-      <Link to="/#work" className="inline-block px-2 text-[14px] font-semibold underline underline-offset-4">← All projects</Link>
+      <Link to="/#work" className="inline-block px-2 text-[14px] font-semibold underline underline-offset-4">{copy.back}</Link>
       <article className="tile mt-4 p-8 md:p-12">
-        <p className="label">{p.repo} · case study</p>
+        <p className="label">{p.repo} · {copy.caseStudySuffix}</p>
         <h1 className="serif mt-3 leading-[1.0]" style={{ fontSize: "clamp(42px, 5.4vw, 76px)" }}>{p.name}</h1>
         <p className="mt-5 text-[18px] leading-[1.6] text-[#3d3a34] max-w-[760px]">{p.summary}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -30,11 +31,10 @@ export const ProjectPage = () => {
         </div>
         {p.note && <p className="mt-3 text-[12.5px] text-[#6b6860]">{p.note}</p>}
 
-
         <div className="mt-10 max-w-[900px]">
-          <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Problem</p><p className="text-[16px] leading-[1.7] text-[#3d3a34]">{p.problem}</p></div>
-          <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Approach</p><ul className="space-y-3 text-[16px] leading-[1.7] text-[#3d3a34]">{p.approach.map((a) => <li key={a}>{a}</li>)}</ul></div>
-          {p.evals.length > 0 && <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Evals</p>
+          <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>{site.projects.rows.problem}</p><p className="text-[16px] leading-[1.7] text-[#3d3a34]">{p.problem}</p></div>
+          <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>{site.projects.rows.approach}</p><ul className="space-y-3 text-[16px] leading-[1.7] text-[#3d3a34]">{p.approach.map((a) => <li key={a}>{a}</li>)}</ul></div>
+          {p.evals.length > 0 && <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>{site.projects.rows.evals}</p>
             <div>
               <ul className="space-y-3 text-[16px] leading-[1.7] text-[#3d3a34]">{p.evals.map((a) => <li key={a}>{a}</li>)}</ul>
               {p.evalTable && (
@@ -47,8 +47,8 @@ export const ProjectPage = () => {
         </div>
       </article>
       <div className="mt-4 flex justify-end px-2">
-        <Link to={`/work/${next.slug}`} className="btn btn-dark">Next: {next.name} →</Link>
+        <Link to={`/work/${next.slug}`} className="btn btn-dark">{copy.next} {next.name} →</Link>
       </div>
     </main>
   );
-};
+}

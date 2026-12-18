@@ -1,7 +1,10 @@
-/* eslint-disable react/prop-types */
-import { profile } from "../data";
+import { profile } from "../../content";
 
-export function SocialLinks({ dark = false }) {
+interface SocialLinksProps {
+  dark?: boolean;
+}
+
+export function SocialLinks({ dark = false }: SocialLinksProps) {
   const cls = dark ? "hover:text-[#d8f36a]" : "hover:underline";
   return (
     <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-semibold">
@@ -12,12 +15,3 @@ export function SocialLinks({ dark = false }) {
     </ul>
   );
 }
-
-export const Footer = () => (
-  <footer className="wrap pb-10 pt-4">
-    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-2 text-[#55524b]">
-      <p className="label">© {new Date().getFullYear()} {profile.name}</p>
-      <SocialLinks />
-    </div>
-  </footer>
-);

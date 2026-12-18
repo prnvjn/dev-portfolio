@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useRoutes, useLocation } from "react-router-dom";
-import Nav from "./components/Nav";
-import { Footer } from "./components/Footer";
+import { Nav } from "./components/layout/Nav";
+import { Footer } from "./components/sections/Footer";
 import { HomePage } from "./pages/HomePage";
 import { ProjectPage } from "./pages/ProjectPage";
 
@@ -17,7 +17,7 @@ function ScrollManager() {
   return null;
 }
 
-function App() {
+export default function App() {
   const element = useRoutes([
     { path: "/", element: <HomePage /> },
     { path: "/work/:slug", element: <ProjectPage /> },
@@ -32,5 +32,3 @@ function App() {
     </>
   );
 }
-
-export default App;

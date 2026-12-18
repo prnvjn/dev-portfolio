@@ -3,13 +3,25 @@ import {
   PerspectiveCamera, Points, PointsMaterial, Scene, WebGLRenderer, CanvasTexture,
 } from "three";
 
-const VARIANTS = {
+export type AgentGraphVariant = "hero" | "contact";
+
+interface VariantConfig {
+  color: string;
+  nodes: number;
+  nodesSmall: number;
+  nodeOpacity: number;
+  lineOpacity: number;
+  parallax: boolean;
+  offsetX: number;
+}
+
+const VARIANTS: Record<AgentGraphVariant, VariantConfig> = {
   hero: { color: "#d8f36a", nodes: 64, nodesSmall: 34, nodeOpacity: 0.7, lineOpacity: 0.2, parallax: true, offsetX: 0.9 },
   contact: { color: "#17171a", nodes: 40, nodesSmall: 22, nodeOpacity: 0.22, lineOpacity: 0.1, parallax: false, offsetX: 0 },
 };
 
 // Small deterministic PRNG so the layout is stable between visits.
-function rng(seed) {
+function rng(seed: number): () => number {
   let s = seed >>> 0;
   return () => {
     s = (s * 1664525 + 1013904223) >>> 0;
@@ -18,10 +30,11 @@ function rng(seed) {
 }
 
 // Round sprite so points render as dots, not squares.
-function dotTexture() {
+function dotTexture(): CanvasTexture {
   const c = document.createElement("canvas");
   c.width = c.height = 64;
   const g = c.getContext("2d");
+  if (!g) throw new Error("2D canvas context unavailable");
   const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   grad.addColorStop(0, "rgba(255,255,255,1)");
   grad.addColorStop(0.45, "rgba(255,255,255,0.9)");
@@ -31,8 +44,12 @@ function dotTexture() {
   return new CanvasTexture(c);
 }
 
-export function mountAgentGraph(host, variantName, onReady) {
-  const v = VARIANTS[variantName] || VARIANTS.hero;
+export function mountAgentGraph(
+  host: HTMLElement,
+  variantName: AgentGraphVariant,
+  onReady?: () => void,
+): () => void {
+  const v = VARIANTS[variantName] ?? VARIANTS.hero;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const small = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
   const count = small ? v.nodesSmall : v.nodes;
@@ -51,17 +68,17 @@ export function mountAgentGraph(host, variantName, onReady) {
 
   // Nodes spread through a flattened volume, edges to each node's nearest neighbours.
   const rand = rng(variantName === "hero" ? 7 : 19);
-  const pos = [];
+  const pos: number[] = [];
   for (let i = 0; i < count; i++) {
     const r = 1.6 + rand() * 2.6;
     const theta = rand() * Math.PI * 2;
     const phi = Math.acos(2 * rand() - 1);
     pos.push(r * Math.sin(phi) * Math.cos(theta) * 1.25, r * Math.cos(phi) * 0.9, r * Math.sin(phi) * Math.sin(theta) * 0.8);
   }
-  const edges = new Set();
+  const edges = new Set<string>();
   const k = 2;
   for (let i = 0; i < count; i++) {
-    const d = [];
+    const d: [dist: number, index: number][] = [];
     for (let j = 0; j < count; j++) {
       if (i === j) continue;
       const dx = pos[i * 3] - pos[j * 3], dy = pos[i * 3 + 1] - pos[j * 3 + 1], dz = pos[i * 3 + 2] - pos[j * 3 + 2];
@@ -73,7 +90,7 @@ export function mountAgentGraph(host, variantName, onReady) {
       edges.add(i < j ? `${i}-${j}` : `${j}-${i}`);
     }
   }
-  const linePos = [];
+  const linePos: number[] = [];
   edges.forEach((e) => {
     const [a, b] = e.split("-").map(Number);
     linePos.push(pos[a * 3], pos[a * 3 + 1], pos[a * 3 + 2], pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]);
@@ -110,7 +127,7 @@ export function mountAgentGraph(host, variantName, onReady) {
   };
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  const onPointer = (e) => {
+  const onPointer = (e: PointerEvent) => {
     if (e.pointerType && e.pointerType !== "mouse") return;
     const r = host.getBoundingClientRect();
     pointer.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
@@ -125,7 +142,7 @@ export function mountAgentGraph(host, variantName, onReady) {
   let raf = 0;
   let last = 0;
   let visible = true;
-  const frame = (t) => {
+  const frame = (t: number) => {
     raf = 0;
     const dt = Math.min((t - last) / 1000 || 0, 0.05);
     last = t;

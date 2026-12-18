@@ -1,0 +1,32 @@
+# Pranav Jain
+
+> Pranav Jain: Backend engineer from GitLab's Source Code team, now building LLM pipelines, agent workflows and the evals that decide when a model is allowed to act. Seeking Forward Deployed & AI Engineer roles: San Francisco; Germany · Netherlands · Luxembourg (with visa sponsorship).
+
+Portfolio site: https://pranavdev.netlify.app/. Full profile in plain text: [llms-full.txt](https://pranavdev.netlify.app/llms-full.txt). Structured resume: [resume.json](https://pranavdev.netlify.app/resume.json).
+
+## Pages
+
+- [Home](https://pranavdev.netlify.app/): overview, GitLab experience, selected work, how he works with customers, and contact
+- [Customer-support email agent case study](https://pranavdev.netlify.app/work/email-agent): A 7-stage support email pipeline with a verifier model, human review, and a 20-case eval benchmark.
+- [LabLaunch case study](https://pranavdev.netlify.app/work/lablaunch): A CRM and sales-pitch tool for university labs, with sourced research and AI-drafted pitches and decks.
+- [Contract review orchestrator case study](https://pranavdev.netlify.app/work/contract-review-orchestrator): A LangGraph state machine that treats the LLM as untrusted and enforces safety in Python middleware.
+- [OutboundIQ case study](https://pranavdev.netlify.app/work/outbound-iq): Institute research, pitch decks and an outreach workflow that waits for a human to approve.
+- [SignalDesk ticket API case study](https://pranavdev.netlify.app/work/signaldesk): A developer-support ticket API with persistent storage and safe retries.
+- [Local RAG API case study](https://pranavdev.netlify.app/work/rag-api): A local retrieval-augmented generation API that keeps documents on the machine.
+
+## Experience
+
+- GitLab, Associate Backend Engineer · Source Code team (Aug 2024 – Jul 2026)
+- University of Texas at Arlington, Software Engineer (Research Assistant) (Feb 2024 – Aug 2024)
+- University of Texas, Web Developer (May 2022 – Dec 2023)
+- Akshay Enterprise, Software Engineer (Mar 2020 – Dec 2021)
+
+## Profiles
+
+- [GitHub](https://github.com/prnvjn)
+- [LinkedIn](https://www.linkedin.com/in/prnvjn)
+- [Instructables](https://www.instructables.com/member/pranavthegreat/)
+
+## Contact
+
+- Email: prnvjn.dev@gmail.com

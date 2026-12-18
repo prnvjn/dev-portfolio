@@ -1,20 +1,23 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { profile, writing } from "../data";
+import { profile, site, writing } from "../../content";
+import { HAS_RESUME } from "../../lib/resume";
 
-const links = [
-  ["Work", "/#work"],
-  ["Experience", "/#experience"],
-  ["Now", "/#now"],
-  ...(writing.length ? [["Writing", "/#writing"]] : []),
-  ["Contact", "/#contact"],
-];
+type NavLink = [label: string, href: string];
 
-export default function Nav() {
+export function Nav() {
   const [open, setOpen] = useState(false);
+  const t = site.nav;
+  const links: NavLink[] = [
+    [t.work, "/#work"],
+    [t.experience, "/#experience"],
+    [t.now, "/#now"],
+    ...(writing.length ? [[t.writing, "/#writing"] as NavLink] : []),
+    [t.contact, "/#contact"],
+  ];
   return (
     <header className="wrap pt-6">
-      <a href="#main" className="skip">Skip to content</a>
+      <a href="#main" className="skip">{t.skip}</a>
       <nav className="flex items-center justify-between gap-4 px-1" aria-label="Main">
         <Link to="/" className="flex items-center gap-3">
           <span className="w-9 h-9 rounded-full bg-[#17171a] text-[#d8f36a] font-bold text-[13px] flex items-center justify-center" aria-hidden="true">PJ</span>
@@ -26,7 +29,7 @@ export default function Nav() {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          {__HAS_RESUME__ && <a href={profile.resume} className="btn btn-lime btn-desktop-only" download>Download resume <span aria-hidden="true">↓</span></a>}
+          {HAS_RESUME && <a href={profile.resume} className="btn btn-lime btn-desktop-only" download>{t.resume} <span aria-hidden="true">↓</span></a>}
           <button
             type="button"
             className="lg:hidden btn btn-outline-dark"
@@ -34,7 +37,7 @@ export default function Nav() {
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? "Close" : "Menu"}
+            {open ? t.close : t.menu}
           </button>
         </div>
       </nav>
@@ -43,7 +46,7 @@ export default function Nav() {
           {links.map(([label, href]) => (
             <a key={href} href={href} className="px-3 py-3 font-medium rounded-xl hover:bg-[#f1efe9]" onClick={() => setOpen(false)}>{label}</a>
           ))}
-          {__HAS_RESUME__ && <a href={profile.resume} className="btn btn-lime mt-2 justify-center sm:hidden" download>Download resume ↓</a>}
+          {HAS_RESUME && <a href={profile.resume} className="btn btn-lime mt-2 justify-center sm:hidden" download>{t.resume} ↓</a>}
         </div>
       )}
     </header>

@@ -108,6 +108,13 @@ Tiles (surface, dark, lime, violet, orange), pill buttons (lime primary, outline
 - Don't use cyan/purple gradients, glitch effects, emoji decoration or filler headings.
 - Don't mention MakeGPT, IIT Bombay, hardware/microcontrollers, phone or address.
 
+## Logo
+- The mark is the "agent graph" (option C): three outer nodes joined to a central hub, echoing the hero's Three.js agent graph. Source files: `public/favicon.svg` and the exported PNGs.
+- On light backgrounds (the cream nav canvas, browser tabs): dark ink (#17171a) rounded tile, paper (#f4f2ec) outer nodes, lime (#d8f36a) hub, muted grey (#77756d) connecting lines.
+- On dark backgrounds: lime (#d8f36a) tile with ink nodes and hub, and olive (#6b7830) lines. The site nav sits on the light canvas, so it uses the light-background variant.
+- In the nav the mark sits at 36 px beside the "Pranav Jain" wordmark in bold Plus Jakarta Sans.
+- Icons: `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `favicon.ico`, and `apple-touch-icon.png` (180 px, full-bleed ink square because iOS applies its own rounded mask).
+
 ## Motion
 - One decorative motion piece: a slowly rotating 3D "agent graph" of lime (#d8f36a) nodes and connecting lines in the dark hero tile, built with Three.js and lazy-loaded after first paint as its own chunk.
 - It sits behind the text on the right side of the hero, with a scrim fading it into the tile colour where the text is, so contrast stays at WCAG AA. On desktop the graph drifts gently toward the cursor (mouse only).

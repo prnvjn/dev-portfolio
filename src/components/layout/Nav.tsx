@@ -20,7 +20,7 @@ export function Nav() {
       <a href="#main" className="skip">{t.skip}</a>
       <nav className="flex items-center justify-between gap-4 px-1" aria-label="Main">
         <Link to="/" className="flex items-center gap-3">
-          <span className="w-9 h-9 rounded-full bg-[#17171a] text-[#d8f36a] font-bold text-[13px] flex items-center justify-center" aria-hidden="true">PJ</span>
+          <img src="/favicon.svg" alt="" width={36} height={36} className="w-9 h-9" aria-hidden="true" />
           <span className="font-bold text-[16px]">{profile.name}</span>
         </Link>
         <div className="nav-pill hidden lg:flex">

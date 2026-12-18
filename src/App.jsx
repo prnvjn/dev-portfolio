@@ -1,37 +1,36 @@
+import { useEffect } from "react";
+import { useRoutes, useLocation } from "react-router-dom";
+import Nav from "./components/Nav";
+import { Footer } from "./components/Footer";
+import { HomePage } from "./pages/HomePage";
+import { ProjectPage } from "./pages/ProjectPage";
 
-import './App.css'
-import "./style/hero.css"
-import {  useRoutes } from "react-router-dom";
-
-import { Header } from './components/Header';
-import data from "./data"
-import { Footer } from './components/Footer';
-import { HomePage } from './pages/HomePage';
-import { ProjectPage } from './pages/ProjectPage';
-
-function App() {
-
-
-
-  const element = useRoutes([
-    {
-      path:"/",
-      element:<HomePage/>
-    },
-    {
-      path:"/project/:id",
-      element:<ProjectPage/>
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.querySelector(hash);
+      if (el) { el.scrollIntoView(); return; }
     }
-  ])
-
-  return (
-
-    <>
-    <Header headerData={data.header}></Header>
-      {element}
-   <Footer footerData={data.header}></Footer>
-    </>
-  )
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
 }
 
-export default App
+function App() {
+  const element = useRoutes([
+    { path: "/", element: <HomePage /> },
+    { path: "/work/:slug", element: <ProjectPage /> },
+    { path: "*", element: <ProjectPage /> },
+  ]);
+  return (
+    <>
+      <ScrollManager />
+      <Nav />
+      {element}
+      <Footer />
+    </>
+  );
+}
+
+export default App;

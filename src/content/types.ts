@@ -11,6 +11,8 @@ export interface Profile {
   github: string;
   linkedin: string;
   instructables: string;
+  /** X (Twitter) profile URL. The @handle is taken from the last path segment. */
+  x: string;
   /** Public path of the resume PDF. Buttons only render when public/resume.pdf exists. */
   resume: string;
   /** Deployed site URL, used for llms.txt and resume.json. */
@@ -142,6 +144,7 @@ export interface ContactContent {
 
 /** Section labels, headings and other UI copy, so text edits never touch JSX. */
 export interface SiteCopy {
+  social: { title: string; description: string; image: string; imageAlt: string };
   nav: { work: string; experience: string; now: string; writing: string; contact: string; resume: string; menu: string; close: string; skip: string };
   hero: HeroContent;
   focus: FocusContent;

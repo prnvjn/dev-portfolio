@@ -49,6 +49,7 @@ function llmsTxt(): string {
     `- [GitHub](${profile.github})`,
     `- [LinkedIn](${profile.linkedin})`,
     `- [Instructables](${profile.instructables})`,
+    `- [X](${profile.x})`,
     ...(hasResume ? [`- [Resume (PDF)](${url(profile.resume)})`] : []),
     "",
     "## Contact",
@@ -119,7 +120,7 @@ function llmsFullTxt(): string {
   L.push(...stack.map((s) => `- ${s.group}: ${s.items}`));
 
   h("Contact");
-  L.push(`- Email: ${profile.email}`, `- GitHub: ${profile.github}`, `- LinkedIn: ${profile.linkedin}`, `- Website: ${base}/`);
+  L.push(`- Email: ${profile.email}`, `- GitHub: ${profile.github}`, `- LinkedIn: ${profile.linkedin}`, `- X: ${profile.x}`, `- Website: ${base}/`);
   if (hasResume) L.push(`- Resume (PDF): ${url(profile.resume)}`);
   L.push("");
   return L.join("\n");
@@ -140,6 +141,7 @@ function resumeJson(): string {
         { network: "GitHub", username: lastSegment(profile.github), url: profile.github },
         { network: "LinkedIn", username: lastSegment(profile.linkedin), url: profile.linkedin },
         { network: "Instructables", username: lastSegment(profile.instructables), url: profile.instructables },
+        { network: "X", username: lastSegment(profile.x), url: profile.x },
       ],
     },
     work: [

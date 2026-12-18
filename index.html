@@ -19,7 +19,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
   </head>
   <body>
-    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <form name="contact" method="POST" action="/thanks" netlify netlify-honeypot="bot-field" hidden>
       <input type="text" name="name" />
       <input type="email" name="email" />
       <textarea name="message"></textarea>

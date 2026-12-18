@@ -4,6 +4,7 @@ import { Nav } from "./components/layout/Nav";
 import { Footer } from "./components/sections/Footer";
 import { HomePage } from "./pages/HomePage";
 import { ProjectPage } from "./pages/ProjectPage";
+import { ThanksPage } from "./pages/ThanksPage";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -21,6 +22,7 @@ export default function App() {
   const element = useRoutes([
     { path: "/", element: <HomePage /> },
     { path: "/work/:slug", element: <ProjectPage /> },
+    { path: "/thanks", element: <ThanksPage /> },
     { path: "*", element: <ProjectPage /> },
   ]);
   return (

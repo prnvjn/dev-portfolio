@@ -54,12 +54,12 @@ Add `{ title, href }` objects to `writing` in `src/content/writing.ts`. The Writ
 src/
   content/            typed site content (single source of truth)
   components/
-    ui/               small primitives: Chips, SectionTitle, SocialLinks, AgentGraph
+    ui/               small primitives: Chips, SectionTitle, SocialLinks, AgentGraph, ThanksBurst
     sections/         homepage sections: Hero, Focus, GitLabTile, FeaturedProject, Projects,
                       Experience, HowIWork, Now (+ Writing), Contact, Footer
     layout/           Nav
-  pages/              HomePage, ProjectPage
-  three/              Three.js agent-graph scene (lazy-loaded)
+  pages/              HomePage, ProjectPage, ThanksPage (/thanks)
+  three/              Three.js scenes, lazy-loaded: agent graph (hero, contact) and thank-you burst
   styles/             global CSS
   lib/                small helpers (resume flag)
 scripts/              build-time generators

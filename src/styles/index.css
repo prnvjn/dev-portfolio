@@ -179,3 +179,22 @@ body {
     background: none;
   }
 }
+
+/* Thank-you page: one-shot Three.js burst behind the message, softened by a scrim */
+.thanks-tile { min-height: 520px; }
+.thanks-burst {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity .2s ease;
+}
+.thanks-burst.is-ready { opacity: 1; }
+.thanks-burst canvas { display: block; width: 100% !important; height: 100% !important; }
+.thanks-scrim {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 40% 50% at 50% 50%, rgba(251,250,247,.97) 0%, rgba(251,250,247,.94) 58%, rgba(251,250,247,.6) 80%, rgba(251,250,247,0) 100%);
+}
+@media (max-width: 767px) {
+  .thanks-tile { min-height: 560px; }
+  .thanks-scrim {
+    background: radial-gradient(ellipse 78% 46% at 50% 50%, rgba(251,250,247,.97) 0%, rgba(251,250,247,.94) 62%, rgba(251,250,247,.6) 82%, rgba(251,250,247,0) 100%);
+  }
+}

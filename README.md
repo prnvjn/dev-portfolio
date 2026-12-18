@@ -48,6 +48,20 @@ Add `{ title, href }` objects to `writing` in `src/content/writing.ts`. The Writ
 
 `public/llms.txt`, `public/llms-full.txt` and `public/resume.json` are generated from `src/content/` by `scripts/generate-llms.ts`. The `predev` and `prebuild` npm scripts run it automatically, including on Netlify, so they can't drift from the site. Don't edit the generated files by hand; change the content files and rebuild. `llms.txt` is linked from the HTML `<head>`.
 
+## Social preview image
+
+`public/og.png` (1200x630) is the link preview shown when the site is shared on X, LinkedIn, Slack and similar. It is committed to the repo, so deploys don't regenerate it.
+
+To regenerate it after changing the name, headline or role in `src/content/`:
+
+```bash
+npm run generate:og
+```
+
+`scripts/generate-og.ts` builds the image from `profile.name`, `site.hero`, `site.focus.title`, `profile.siteUrl` and the logo in `public/favicon.svg`, then screenshots it with headless Chrome. It uses `$CHROME_PATH` if set, otherwise a Chrome or Chromium install in a common location. The site fonts (Plus Jakarta Sans, Instrument Serif, JetBrains Mono) need to be installed for the text to match. Commit the new `public/og.png`.
+
+The Open Graph and Twitter tags in `index.html` are filled in at build time from `site.social` in `src/content/site.ts` (see `social-meta.ts`), which replaces the `<!--social-meta-->` placeholder.
+
 ## Folders
 
 ```
@@ -62,6 +76,6 @@ src/
   three/              Three.js agent-graph scene (lazy-loaded)
   styles/             global CSS
   lib/                small helpers (resume flag)
-scripts/              build-time generators
+scripts/              build-time generators (llms files) and the social preview image (generate-og.ts)
 public/               static files, including generated llms.txt / llms-full.txt / resume.json
 ```

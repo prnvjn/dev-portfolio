@@ -2,6 +2,13 @@
 import type { SiteCopy } from "./types";
 
 export const site: SiteCopy = {
+  // Link previews on X, LinkedIn, Slack, etc. The image is public/og.png (npm run generate:og).
+  social: {
+    title: "Pranav Jain · Backend & AI engineer",
+    description: "Ex-GitLab backend engineer building AI agents and the evals that decide what ships.",
+    image: "/og.png",
+    imageAlt: "Pranav Jain, Forward Deployed & AI Engineer, pranavdev.netlify.app",
+  },
   nav: {
     work: "Work",
     experience: "Experience",

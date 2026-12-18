@@ -154,5 +154,6 @@ export interface SiteCopy {
   now: SectionHeading & { nowLabel: string; writingLabel: string; stackLabel: string };
   contact: ContactContent;
   footer: { aiPrefix: string; links: LinkItem[] };
+  social: { title: string; description: string; image: string; imageAlt: string };
   projectPage: { back: string; next: string; notFound: string; backToProjects: string; caseStudySuffix: string };
 }

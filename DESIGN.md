@@ -114,3 +114,14 @@ Tiles (surface, dark, lime, violet, orange), pill buttons (lime primary, outline
 - Mobile and touch devices use fewer nodes (34 instead of 64) and no cursor parallax; on phones the graph sits in the empty bottom-right corner of the hero.
 - `prefers-reduced-motion: reduce` renders one static frame and runs no animation loop. The loop also pauses when the tile is off-screen or the tab is hidden. Device pixel ratio is capped at 2.
 - A second, very faint ink version of the same motif sits in the top-right of the lime "Let's talk" tile. No other animation is used.
+
+## AI design tooling (optional)
+
+This site was designed with two AI agent skills. They are not committed to the repo; install them locally if you want an AI coding tool (Codex, Cursor, Claude Code, etc.) to follow the same design rules when editing:
+
+```bash
+npx impeccable install                                        # pick your coding agent when prompted
+npx skills add Leonxlnx/taste-skill --skill design-taste-frontend
+```
+
+Then run `/impeccable init` once so it reads `PRODUCT.md` and this file. The installed folders (`.agents/`, `.cursor/`, `skills-lock.json`) are git-ignored.

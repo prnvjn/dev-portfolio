@@ -25,3 +25,8 @@ dist-ssr
 
 # Local Netlify folder
 .netlify
+
+# AI design skills (install locally, see DESIGN.md)
+.agents/
+.cursor/
+skills-lock.json

@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { T, Chips } from "../components/ui";
+import { Chips } from "../components/ui";
 import { projects } from "../data";
 
 export const ProjectPage = () => {
@@ -30,25 +30,20 @@ export const ProjectPage = () => {
         </div>
         {p.note && <p className="mt-3 text-[12.5px] text-[#6b6860]">{p.note}</p>}
 
-        <div className="mt-10 grid md:grid-cols-2 gap-4">
-          <div className="slot" style={{ minHeight: 260 }}>[demo GIF or short screen recording of {p.name}]</div>
-          <div className="slot" style={{ minHeight: 260 }}>[architecture diagram]</div>
-        </div>
 
-        <div className="mt-12 max-w-[900px]">
+        <div className="mt-10 max-w-[900px]">
           <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Problem</p><p className="text-[16px] leading-[1.7] text-[#3d3a34]">{p.problem}</p></div>
           <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Approach</p><ul className="space-y-3 text-[16px] leading-[1.7] text-[#3d3a34]">{p.approach.map((a) => <li key={a}>{a}</li>)}</ul></div>
-          <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Evals</p>
+          {p.evals.length > 0 && <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Evals</p>
             <div>
-              <ul className="space-y-3 text-[16px] leading-[1.7] text-[#3d3a34]">{p.evals.map((a) => <li key={a}><T>{a}</T></li>)}</ul>
+              <ul className="space-y-3 text-[16px] leading-[1.7] text-[#3d3a34]">{p.evals.map((a) => <li key={a}>{a}</li>)}</ul>
               {p.evalTable && (
                 <dl className="eval-panel mt-5 bg-[#f1efe9] border border-[#e1ded6] max-w-[520px]">
-                  {p.evalTable.map(([k, v]) => <div className="eval-row" key={k}><dt className="text-[#55524b]">{k}</dt><dd><T>{v}</T></dd></div>)}
+                  {p.evalTable.map(([k, v]) => <div className="eval-row" key={k}><dt className="text-[#55524b]">{k}</dt><dd>{v}</dd></div>)}
                 </dl>
               )}
             </div>
-          </div>
-          <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Result</p><p className="text-[16px] leading-[1.7] text-[#3d3a34]"><T>{p.result}</T></p></div>
+          </div>}
         </div>
       </article>
       <div className="mt-4 flex justify-end px-2">

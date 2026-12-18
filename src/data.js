@@ -1,5 +1,5 @@
 // Site content. Facts come from the latest resume, the approved GitLab bullets,
-// and each project's README. Anything in [brackets] is a placeholder to fill in.
+// and each project's README.
 
 export const profile = {
   name: "Pranav Jain",
@@ -7,7 +7,8 @@ export const profile = {
   github: "https://github.com/prnvjn",
   linkedin: "https://www.linkedin.com/in/prnvjn",
   instructables: "https://www.instructables.com/member/pranavthegreat/",
-  // Placeholder: add a copy of the resume WITHOUT the phone number at public/resume.pdf
+  // Resume buttons appear only when public/resume.pdf exists (set in vite.config.js).
+  // Use a copy WITHOUT the phone number.
   resume: "/resume.pdf",
 };
 
@@ -74,11 +75,7 @@ export const projects = [
       ["Extraction gate", "confidence ≥ 0.90"],
       ["Verification gate", "confidence ≥ 0.95"],
       ["Refunds over $20", "human review"],
-      ["Extraction accuracy", "[score]"],
-      ["Escalation precision / recall", "[score]"],
-      ["Unsupported-claim rate", "[score]"],
     ],
-    result: "[result: fill in after running the 20-case benchmark]",
   },
   {
     slug: "lablaunch",
@@ -99,9 +96,7 @@ export const projects = [
     evals: [
       "Research guardrails: vision and mission are kept only when near-verbatim from the official domain; opportunity signals only when a source names them; facts from another campus are dropped.",
       "A person reviews research before saving, and pitches and decks use only verified facts.",
-      "Fact-check rate: [score].",
     ],
-    result: "[result: e.g. time to prepare a first-meeting deck, before vs after]",
   },
   {
     slug: "contract-review-orchestrator",
@@ -122,9 +117,7 @@ export const projects = [
     evals: [
       "Deterministic guardrails rather than prompts: pre-flight document checks, a financial circuit breaker that blocks the CRM write and escalates to human approval when the offer price is over $5,000,000, and a post-flight legal-advice scrubber.",
       "Per-node audit logs and real token usage are stored per contract.",
-      "Guardrail pass rate: [score].",
     ],
-    result: "[result]",
   },
   {
     slug: "outbound-iq",
@@ -145,7 +138,6 @@ export const projects = [
       "Implementation review: four findings resolved, each with regression checks.",
       "Draft generation is currently deterministic mock text, and sending writes the message to the log.",
     ],
-    result: "[result]",
     note: "The repository is private, so there is no public code link yet.",
   },
   {
@@ -167,7 +159,6 @@ export const projects = [
     evals: [
       "A unittest suite covers retry replay, same-key content conflicts, concurrent submissions, unrelated constraint failures, fresh startup, configuration, and migration that preserves older tickets. GitHub Actions runs it on pushes and pull requests.",
     ],
-    result: "[result]",
     note: "The repository is private, so there is no public code link yet.",
   },
   {
@@ -185,8 +176,7 @@ export const projects = [
       "POST /documents chunks text and stores it in a local ChromaDB vector store with metadata; GET /ask retrieves relevant chunks and answers with a local model, optionally filtered by user.",
       "Embeddings use nomic-embed-text and answers use a local chat model through Ollama.",
     ],
-    evals: ["Retrieval hit rate: [score]. Answer groundedness: [score]."],
-    result: "[result]",
+    evals: [],
   },
 ];
 
@@ -211,22 +201,19 @@ export const howIWork = [
   },
   {
     title: "Show how it was evaluated",
-    body: "Each project lists its eval setup and gates. Where I haven't measured a number yet, the site says so with a placeholder rather than a guess.",
+    body: "Each project lists its eval setup and gates, so you can see how a system was checked before it was trusted.",
   },
 ];
 
 export const now = [
-  { text: "Building an eval harness for a contract-review orchestrator", todo: "[confirm]" },
+  { text: "Building an eval harness for a contract-review orchestrator" },
   { text: "Learning agent memory systems for a local memory engine for AI agents" },
   { text: "Taking an agentic AI systems course" },
   { text: "Building outreach tooling for founder emails (drafts only)" },
 ];
 
-export const writing = [
-  { title: "[Post title: e.g. How I evaluated a support email agent]", href: "[link]" },
-  { title: "[Post title: e.g. Designing human handoffs for LLM pipelines]", href: "[link]" },
-  { title: "[Tweet or thread about something I built]", href: "[link]" },
-];
+// Writing stays hidden while this list is empty. Add { title, href } entries to show the section and its nav link.
+export const writing = [];
 
 export const stack = [
   { group: "Backend & data", items: "Ruby on Rails · Python · FastAPI · Node.js · REST/GraphQL · Postgres · SQLite" },

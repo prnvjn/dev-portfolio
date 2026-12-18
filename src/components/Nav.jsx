@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { profile } from "../data";
+import { profile, writing } from "../data";
 
 const links = [
   ["Work", "/#work"],
   ["Experience", "/#experience"],
   ["Now", "/#now"],
-  ["Writing", "/#writing"],
+  ...(writing.length ? [["Writing", "/#writing"]] : []),
   ["Contact", "/#contact"],
 ];
 
@@ -26,7 +26,7 @@ export default function Nav() {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <a href={profile.resume} className="btn btn-lime btn-desktop-only" download>Download resume <span aria-hidden="true">↓</span></a>
+          {__HAS_RESUME__ && <a href={profile.resume} className="btn btn-lime btn-desktop-only" download>Download resume <span aria-hidden="true">↓</span></a>}
           <button
             type="button"
             className="lg:hidden btn btn-outline-dark"
@@ -43,7 +43,7 @@ export default function Nav() {
           {links.map(([label, href]) => (
             <a key={href} href={href} className="px-3 py-3 font-medium rounded-xl hover:bg-[#f1efe9]" onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <a href={profile.resume} className="btn btn-lime mt-2 justify-center sm:hidden" download>Download resume ↓</a>
+          {__HAS_RESUME__ && <a href={profile.resume} className="btn btn-lime mt-2 justify-center sm:hidden" download>Download resume ↓</a>}
         </div>
       )}
     </header>

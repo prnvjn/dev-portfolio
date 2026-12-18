@@ -143,3 +143,39 @@ body {
 
 /* polish: keep body lines under ~80 characters */
 .case-row > :not(.label), .case-row li, .tile ul > li, .tile p { max-width: 52ch; }
+
+/* Three.js agent graph: decorative, sits behind tile content and fades in after load */
+.agent-graph {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.agent-graph.is-ready { opacity: 1; }
+.agent-graph canvas { display: block; width: 100% !important; height: 100% !important; }
+/* Hero: graph lives on the right and fades out before the headline on the left */
+/* Scrim: fades the graph into the tile colour wherever hero text sits */
+[aria-labelledby="hero-title"]::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(to right, #17171a 0%, #17171a 62%, rgba(23,23,26,.88) 72%, rgba(23,23,26,0) 90%);
+}
+.agent-graph-hero {
+  left: 50%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+}
+/* Contact: faint motif tucked into the top-right corner */
+.agent-graph-contact { left: 55%; bottom: 30%; }
+@media (max-width: 767px) {
+  /* Mobile: text spans the full width, so keep the graph in the empty top-right corner */
+  .agent-graph-hero {
+    left: 36%; top: auto; bottom: 0; height: 150px;
+    -webkit-mask-image: linear-gradient(to top, #000 60%, transparent 100%), linear-gradient(to right, transparent, #000 35%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to top, #000 60%, transparent 100%), linear-gradient(to right, transparent, #000 35%);
+    mask-composite: intersect;
+  }
+  .agent-graph-hero.is-ready { opacity: 0.8; }
+  .agent-graph-contact { left: 62%; bottom: 62%; }
+  [aria-labelledby="hero-title"]::after {
+    background: none;
+  }
+}

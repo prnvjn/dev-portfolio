@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { Link } from "react-router-dom";
-import { T, Chips } from "../components/ui";
+import { Chips } from "../components/ui";
+import AgentGraph from "../components/AgentGraph";
 import { SocialLinks } from "../components/Footer";
 import {
   profile, gitlab, earlierRoles, education, projects, archive, howIWork, now, writing, stack,
@@ -26,12 +27,13 @@ export const HomePage = () => (
     {/* Opening bento: hero, focus, GitLab, featured project */}
     <div className="bento pt-6">
       <section className="tile tile-dark s8 p-10 relative overflow-hidden flex flex-col justify-between" style={{ minHeight: 440 }} aria-labelledby="hero-title">
-        <p className="flex items-center gap-2 label"><span className="w-2 h-2 rounded-full bg-[#d8f36a]" aria-hidden="true" />Ex-GitLab · Backend → AI engineering</p>
-        <div className="mt-10">
+        <AgentGraph variant="hero" />
+        <p className="relative z-[1] flex items-center gap-2 label"><span className="w-2 h-2 rounded-full bg-[#d8f36a]" aria-hidden="true" />Ex-GitLab · Backend → AI engineering</p>
+        <div className="relative z-[1] mt-10">
           <h1 id="hero-title" className="display">Hi, I&apos;m Pranav.<br />I build <span className="text-[#d8f36a]">AI agents</span> that<br />customers can rely on.</h1>
           <p className="mt-6 text-[17px] leading-[1.6] text-[#bdbab1] max-w-[600px]">Backend engineer from GitLab&apos;s Source Code team, now building LLM pipelines, agent workflows and the evals that decide when a model is allowed to act.</p>
         </div>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="relative z-[1] mt-8 flex flex-wrap gap-3">
           <a href="#work" className="btn btn-lime">See my work <span aria-hidden="true">↓</span></a>
           <a href={`mailto:${profile.email}`} className="btn btn-outline-light">Email me</a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light">GitHub <span aria-hidden="true">↗</span></a>
@@ -82,7 +84,7 @@ export const HomePage = () => (
             <p className="label mb-3">Eval harness · 20 cases</p>
             <dl>
               {featured.evalTable.map(([k, v]) => (
-                <div className="eval-row" key={k}><dt className="text-[#e2deff]">{k}</dt><dd><T>{v}</T></dd></div>
+                <div className="eval-row" key={k}><dt className="text-[#e2deff]">{k}</dt><dd>{v}</dd></div>
               ))}
             </dl>
           </div>
@@ -97,7 +99,7 @@ export const HomePage = () => (
     </div>
 
     {/* Case studies */}
-    <SectionTitle id="work" label="Selected work" title="Projects, written up as case studies" aside="Problem · Approach · Evals · Result" />
+    <SectionTitle id="work" label="Selected work" title="Projects, written up as case studies" aside="Problem · Approach · Evals" />
     <div className="flex flex-col gap-4">
       {projects.map((p) => (
         <article key={p.slug} className="tile p-8 md:p-10 grid lg:grid-cols-12 gap-8" aria-labelledby={`cs-${p.slug}`}>
@@ -115,8 +117,7 @@ export const HomePage = () => (
           <div className="lg:col-span-8">
             <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Problem</p><p className="text-[15.5px] leading-[1.65] text-[#3d3a34]">{p.problem}</p></div>
             <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Approach</p><p className="text-[15.5px] leading-[1.65] text-[#3d3a34]">{p.approach[0]}</p></div>
-            <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Evals</p><p className="text-[15.5px] leading-[1.65] text-[#3d3a34]"><T>{p.evals[p.evals.length - 1]}</T></p></div>
-            <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Result</p><p className="text-[15.5px] leading-[1.65] text-[#3d3a34]"><T>{p.result}</T></p></div>
+            {p.evals.length > 0 && <div className="case-row"><p className="label" style={{ color: "#17171a", paddingTop: 4 }}>Evals</p><p className="text-[15.5px] leading-[1.65] text-[#3d3a34]">{p.evals[p.evals.length - 1]}</p></div>}
           </div>
         </article>
       ))}
@@ -149,7 +150,6 @@ export const HomePage = () => (
           <div><dt className="label">What I did</dt><dd className="mt-1 text-[#d9d6cd]">Investigated and fixed them, coordinating directly with Support and Customer Success from root-cause analysis through patch rollout.</dd></div>
           <div><dt className="label">Related</dt><dd className="mt-1 text-[#d9d6cd]">{gitlab.bullets[3]}</dd></div>
         </dl>
-        <div className="slot mt-6" style={{ borderColor: "#3a3a40", color: "#a7a49b", minHeight: 110 }}>[optional: link to a public GitLab issue or merge request]</div>
       </section>
 
       <section className="tile s12 p-8">
@@ -188,27 +188,27 @@ export const HomePage = () => (
     </div>
 
     {/* Now + writing + stack */}
-    <SectionTitle id="now" label="Now" title="What I'm working on" aside="Updated Dec 2026 [confirm]" />
+    <SectionTitle id="now" label="Now" title="What I'm working on" aside="Updated Dec 2026" />
     <div className="bento">
-      <section className="tile tile-dark s4 p-8">
+      <section className={`tile tile-dark p-8 ${writing.length ? "s4" : "s6"}`}>
         <p className="label">Now</p>
         <ul className="mt-5 space-y-4 text-[14.5px] leading-[1.55]">
           {now.map((n) => (
-            <li key={n.text} className="flex gap-3"><span className="text-[#d8f36a]" aria-hidden="true">◆</span><span>{n.text} {n.todo && <T>{n.todo}</T>}</span></li>
+            <li key={n.text} className="flex gap-3"><span className="text-[#d8f36a]" aria-hidden="true">◆</span><span>{n.text}</span></li>
           ))}
         </ul>
       </section>
-      <section id="writing" className="tile s4 p-8 scroll-mt-24">
+      {writing.length > 0 && <section id="writing" className="tile s4 p-8 scroll-mt-24">
         <p className="label">Writing</p>
         <ul className="mt-5 divide-y divide-[#e1ded6]">
           {writing.map((w) => (
             <li key={w.title} className="py-3 text-[14.5px] leading-[1.5]">
-              <div><T>{w.title}</T></div><div className="mt-1 text-[13px]"><T>{w.href}</T></div>
+              <div>{w.title}</div><div className="mt-1 text-[13px]"><a href={w.href} className="underline underline-offset-4">{w.href}</a></div>
             </li>
           ))}
         </ul>
-      </section>
-      <section className="tile s4 p-8">
+      </section>}
+      <section className={`tile p-8 ${writing.length ? "s4" : "s6"}`}>
         <p className="label">Stack</p>
         <dl className="mt-4 space-y-3 text-[13.5px]">
           {stack.map((s) => (
@@ -221,12 +221,13 @@ export const HomePage = () => (
     {/* Contact */}
     <SectionTitle id="contact" label="Contact" title="Let's talk" />
     <div className="bento">
-      <section className="tile tile-lime s7 p-8 md:p-10 flex flex-col justify-between" style={{ minHeight: 300 }}>
-        <p className="label" style={{ color: "#3a4318" }}>Email</p>
-        <h3 className="font-extrabold tracking-[-0.03em] leading-[1.05] mt-4" style={{ fontSize: "clamp(30px, 3.4vw, 46px)" }}>Have a customer problem worth automating?</h3>
-        <div className="mt-8 flex flex-wrap gap-3">
+      <section className="tile tile-lime s7 p-8 md:p-10 relative overflow-hidden flex flex-col justify-between" style={{ minHeight: 300 }}>
+        <AgentGraph variant="contact" />
+        <p className="relative z-[1] label" style={{ color: "#3a4318" }}>Email</p>
+        <h3 className="font-extrabold tracking-[-0.03em] leading-[1.05] mt-4 relative z-[1]" style={{ fontSize: "clamp(30px, 3.4vw, 46px)" }}>Have a customer problem worth automating?</h3>
+        <div className="relative z-[1] mt-8 flex flex-wrap gap-3">
           <a href={`mailto:${profile.email}`} className="btn btn-dark">{profile.email}</a>
-          <a href={profile.resume} className="btn btn-outline-dark" download>Download resume <span aria-hidden="true">↓</span></a>
+          {__HAS_RESUME__ && <a href={profile.resume} className="btn btn-outline-dark" download>Download resume <span aria-hidden="true">↓</span></a>}
         </div>
       </section>
       <section className="tile s5 p-8 flex flex-col">

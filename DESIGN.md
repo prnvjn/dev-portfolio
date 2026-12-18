@@ -107,3 +107,10 @@ Tiles (surface, dark, lime, violet, orange), pill buttons (lime primary, outline
 - Do keep one accent doing one job (lime = action, violet = featured).
 - Don't use cyan/purple gradients, glitch effects, emoji decoration or filler headings.
 - Don't mention MakeGPT, IIT Bombay, hardware/microcontrollers, phone or address.
+
+## Motion
+- One decorative motion piece: a slowly rotating 3D "agent graph" of lime (#d8f36a) nodes and connecting lines in the dark hero tile, built with Three.js and lazy-loaded after first paint as its own chunk.
+- It sits behind the text on the right side of the hero, with a scrim fading it into the tile colour where the text is, so contrast stays at WCAG AA. On desktop the graph drifts gently toward the cursor (mouse only).
+- Mobile and touch devices use fewer nodes (34 instead of 64) and no cursor parallax; on phones the graph sits in the empty bottom-right corner of the hero.
+- `prefers-reduced-motion: reduce` renders one static frame and runs no animation loop. The loop also pauses when the tile is off-screen or the tab is hidden. Device pixel ratio is capped at 2.
+- A second, very faint ink version of the same motif sits in the top-right of the lime "Let's talk" tile. No other animation is used.
